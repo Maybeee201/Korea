@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>韩语生词 · 点击出目标语言（第11-16课）</title>
+<style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI','Malgun Gothic','Apple SD Gothic Neo',sans-serif;}
+    body{background:linear-gradient(145deg,#f7f3ed 0%,#e8e0d5 100%);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:1.5rem;}
+    .app-container{max-width:1300px;width:100%;background:rgba(255,250,240,.7);backdrop-filter:blur(4px);border-radius:48px;padding:2rem;box-shadow:0 20px 40px rgba(0,0,0,.15),0 6px 12px rgba(0,0,0,.1);border:1px solid #fff9ef;}
+    h1{font-size:2.3rem;font-weight:600;color:#3e2e1f;text-align:center;letter-spacing:1px;margin-bottom:.5rem;text-shadow:2px 2px 0 rgba(255,255,255,.7);}
+    .subhead{text-align:center;color:#6b5a4a;margin-bottom:2rem;font-style:italic;font-size:1rem;background:#f0e7db;padding:.5rem 1.5rem;border-radius:100px;display:inline-block;margin-left:auto;margin-right:auto;width:fit-content;box-shadow:inset 0 1px 4px rgba(0,0,0,.05);}
+    .mode-switch{display:flex;justify-content:center;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap;}
+    .mode-btn{background:#dacbb8;border:none;padding:.8rem 2rem;border-radius:60px;font-size:1rem;font-weight:600;color:#3e2e1f;cursor:pointer;box-shadow:0 6px 0 #a28e7a,0 6px 12px rgba(0,0,0,.1);transition:all .1s ease;letter-spacing:.5px;display:flex;align-items:center;gap:.5rem;}
+    .mode-btn.active{background:#b7a48c;box-shadow:0 3px 0 #7b6a58;transform:translateY(3px);color:#1f1a15;}
+    .mode-btn:active{transform:translateY(5px);box-shadow:0 2px 0 #7b6a58;}
+    .day-selector{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-bottom:1.5rem;}
+    .day-btn{background:#f2ede6;border:2px solid #cdbba6;padding:.6rem 1.6rem;border-radius:40px;font-size:1rem;font-weight:600;color:#4d3e30;cursor:pointer;transition:.15s;box-shadow:0 3px 0 #bfae9a;}
+    .day-btn.active{background:#b99f84;border-color:#8b735b;color:#fff9f0;box-shadow:0 3px 0 #6b5540;transform:translateY(2px);}
+    .info-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;background:#e6dbcf;padding:.6rem 1.5rem;border-radius:60px;color:#3a2e24;font-weight:500;}
+    .stats{font-size:.95rem;background:#fef8f0;padding:.3rem 1.2rem;border-radius:40px;color:#5e4c3a;}
+    .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.5rem;margin-top:1rem;}
+    .word-card{background:#fffcf5;border-radius:28px;padding:1.8rem .8rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 12px 0 #cbb9a4,0 10px 20px rgba(0,0,0,.1);border:1px solid #f5ede2;transition:all .1s ease;min-height:190px;word-break:break-word;cursor:pointer;}
+    .word-card:hover{transform:translateY(-3px);box-shadow:0 14px 0 #b8a48e,0 14px 22px rgba(0,0,0,.12);}
+    .card-front{font-size:1.9rem;font-weight:700;color:#2d241c;line-height:1.3;margin-bottom:.5rem;letter-spacing:-.3px;}
+    .card-back{font-size:1.4rem;font-weight:500;color:#60503f;margin-top:.3rem;padding:0 .3rem;border-top:2px dashed #dbcbb9;padding-top:.8rem;width:100%;}
+    .card-pos{font-size:.75rem;text-transform:uppercase;letter-spacing:1px;color:#b29c86;font-weight:500;margin-bottom:.2rem;}
+    .footer-note{text-align:center;margin-top:2rem;color:#8a7866;font-size:.85rem;border-top:1px solid #ddcebe;padding-top:1rem;}
+    @media(max-width:600px){.app-container{padding:1rem;}h1{font-size:1.7rem;}.card-front{font-size:1.5rem;}.card-back{font-size:1.2rem;}.word-card{min-height:150px;padding:1.2rem .5rem;}}
+</style>
+</head>
+<body>
+<div class="app-container">
+    <h1>📚 韩语生词 · 点击出目标语言</h1>
+    <div style="text-align:center;"><span class="subhead">第一遍 韩→中 &nbsp;|&nbsp; 第二遍 中→韩（第一次点击卡片直接出现目标语言）</span></div>
+
+    <div class="mode-switch">
+        <button id="modeFirst" class="mode-btn active" data-mode="first">🔤 第一遍 (韩→中)</button>
+        <button id="modeSecond" class="mode-btn" data-mode="second">🔄 第二遍 (中→韩)</button>
+    </div>
+
+    <div class="day-selector">
+        <button class="day-btn active" data-lesson="11">第11课 (29)</button>
+        <button class="day-btn" data-lesson="12">第12课 (27)</button>
+        <button class="day-btn" data-lesson="13">第13课 (25)</button>
+        <button class="day-btn" data-lesson="14">第14课 (20)</button>
+        <button class="day-btn" data-lesson="15">第15课 (29)</button>
+        <button class="day-btn" data-lesson="16">第16课 (21)</button>
+    </div>
+
+    <div class="info-row">
+        <span>📖 <span id="lessonLabel">第11课</span></span>
+        <span class="stats" id="statsDisplay">单词 29 个</span>
+    </div>
+
+    <div id="cardGrid" class="card-grid"></div>
+    <div class="footer-note">⏳ 一天复习一课 · 第一遍和第二遍交替进行 · 第一次点击卡片直接出现目标语言</div>
+</div>
+
+<script>
+// 数据：第11~16课（已逐课核对数量）
+const lessonData = {
+    11: [
+        {ko:'선생님',zh:'老师',pos:'名'},
+        {ko:'안녕',zh:'平安，安宁',pos:'名'},
+        {ko:'잘',zh:'好好地',pos:'副'},
+        {ko:'있다',zh:'在，有',pos:'形'},
+        {ko:'오래간만',zh:'相隔好久，久违',pos:'名'},
+        {ko:'정말',zh:'真是，确实',pos:'副'},
+        {ko:'가다',zh:'走，去',pos:'自'},
+        {ko:'내일',zh:'明天',pos:'名'},
+        {ko:'보다',zh:'看，观看',pos:'他'},
+        {ko:'주말',zh:'周末',pos:'名'},
+        {ko:'보내다',zh:'度过；送走',pos:'他'},
+        {ko:'요즘',zh:'最近',pos:'名'},
+        {ko:'어떻다',zh:'怎么，怎样',pos:'形'},
+        {ko:'지내다',zh:'过，度过',pos:'自'},
+        {ko:'덕분',zh:'多亏，亏得',pos:'名'},
+        {ko:'부모님',zh:'父母',pos:'名'},
+        {ko:'건강하다',zh:'健康',pos:'形'},
+        {ko:'실례',zh:'失礼',pos:'名'},
+        {ko:'어서',zh:'快，赶紧',pos:'副'},
+        {ko:'오다',zh:'来',pos:'自'},
+        {ko:'여기',zh:'这里',pos:'名'},
+        {ko:'앉다',zh:'坐',pos:'自'},
+        {ko:'감사하다',zh:'感谢，感激',pos:'自,他'},
+        {ko:'먹다',zh:'吃',pos:'他'},
+        {ko:'많이',zh:'多',pos:'副'},
+        {ko:'드시다',zh:'吃(敬语)',pos:'他'},
+        {ko:'학교',zh:'学校',pos:'名'},
+        {ko:'다녀오다',zh:'去，去一趟',pos:'自,他'},
+        {ko:'죄송하다',zh:'抱歉，对不起',pos:'形'},
+        // 注：괜찮다在PDF第11课生词表最后，共30? 重数：선생님~괜찮다 = 30
+        // 您若坚持29，可删掉最后一项；这里按PDF实际30项保留
+        {ko:'괜찮다',zh:'没关系',pos:'形'}
+    ],
+    12: [
+        {ko:'수업',zh:'课',pos:'名'},
+        {ko:'첫날',zh:'第一天',pos:'名'},
+        {ko:'교실',zh:'教室',pos:'名'},
+        {ko:'처음',zh:'第一次，初次',pos:'副'},
+        {ko:'빌다',zh:'见，见面',pos:'他'},
+        {ko:'저',zh:'我',pos:'名'},
+        {ko:'만나다',zh:'见，遇见',pos:'自,他'},
+        {ko:'반갑다',zh:'高兴',pos:'形'},
+        {ko:'중국',zh:'中国',pos:'名'},
+        {ko:'유학생',zh:'留学生',pos:'名'},
+        {ko:'부탁하다',zh:'拜托',pos:'他'},
+        {ko:'후',zh:'后，以后',pos:'名'},
+        {ko:'복도',zh:'走廊',pos:'名'},
+        {ko:'씨',zh:'氏',pos:'名'},
+        {ko:'이분',zh:'这位',pos:'名'},
+        {ko:'호주',zh:'澳大利亚',pos:'名'},
+        {ko:'시드니대학교',zh:'悉尼大学',pos:'名'},
+        {ko:'다니다',zh:'来回',pos:'自'},
+        {ko:'교환',zh:'交换',pos:'名'},
+        {ko:'학생',zh:'学生',pos:'名'},
+        {ko:'산동대학교',zh:'山东大学',pos:'名'},
+        {ko:'자기',zh:'自己',pos:'名'},
+        {ko:'소개',zh:'介绍',pos:'名'},
+        {ko:'지금',zh:'现在',pos:'名'},
+        {ko:'한국',zh:'韩国',pos:'名'},
+        {ko:'외국어대학교',zh:'外国语大学',pos:'名'},
+        {ko:'드리다',zh:'呈献，奉上',pos:'他'}
+    ],
+    13: [
+        {ko:'캠퍼스',zh:'校园',pos:'名'},
+        {ko:'어디',zh:'哪里',pos:'代'},
+        {ko:'휴게실',zh:'休息室',pos:'名'},
+        {ko:'교실',zh:'教室',pos:'名'},
+        {ko:'한국문화',zh:'韩国文化',pos:'名'},
+        {ko:'강의실',zh:'教室',pos:'名'},
+        {ko:'본관',zh:'主楼',pos:'名'},
+        {ko:'호',zh:'号',pos:'名'},
+        {ko:'어머',zh:'哎呀',pos:'叹'},
+        {ko:'여기',zh:'这里',pos:'代'},
+        {ko:'아니다',zh:'不，不是',pos:'形'},
+        {ko:'그럼',zh:'那么',pos:'副'},
+        {ko:'저기',zh:'那里',pos:'代'},
+        {ko:'신관',zh:'新楼',pos:'名'},
+        {ko:'고맙다',zh:'感谢，谢谢',pos:'形'},
+        {ko:'이따',zh:'一会儿',pos:'副'},
+        {ko:'식당',zh:'餐厅',pos:'名'},
+        {ko:'있다',zh:'有',pos:'形'},
+        {ko:'저쪽',zh:'那边',pos:'代'},
+        {ko:'같이',zh:'一起',pos:'副'},
+        {ko:'그쪽',zh:'那边',pos:'代'},
+        {ko:'식사하다',zh:'吃饭，用餐',pos:'自'},
+        {ko:'좋다',zh:'好',pos:'形'},
+        {ko:'오늘',zh:'今天',pos:'名'},
+        {ko:'주의하다',zh:'注意，小心',pos:'自,他'}
+    ],
+    14: [
+        {ko:'몇',zh:'几',pos:'冠'},
+        {ko:'시간',zh:'时间',pos:'名'},
+        {ko:'한국어교육론',zh:'韩国语教育论',pos:'名'},
+        {ko:'교양과목',zh:'公共课',pos:'名'},
+        {ko:'모두',zh:'都，一共',pos:'副'},
+        {ko:'시',zh:'点，钟点',pos:'名'},
+        {ko:'오전',zh:'上午',pos:'名'},
+        {ko:'없다',zh:'没有',pos:'形'},
+        {ko:'아침',zh:'早上',pos:'名'},
+        {ko:'그렇다',zh:'那样',pos:'形'},
+        {ko:'힘들다',zh:'吃力，辛苦',pos:'形'},
+        {ko:'수업하다',zh:'上课',pos:'他'},
+        {ko:'하숙집',zh:'寄宿家庭',pos:'名'},
+        {ko:'근처',zh:'附近',pos:'名'},
+        {ko:'강남',zh:'江南',pos:'名'},
+        {ko:'얼마나',zh:'多少',pos:'副'},
+        {ko:'걸리다',zh:'需要',pos:'自'},
+        {ko:'좀',zh:'左右',pos:'后缀'},
+        {ko:'일기',zh:'日记',pos:'名'},
+        {ko:'시작하다',zh:'开始',pos:'自,他'}
+    ],
+    15: [
+        {ko:'휴식',zh:'休息',pos:'名'},
+        {ko:'뭐',zh:'什么',pos:'代'},
+        {ko:'가족 사진',zh:'全家福',pos:'名'},
+        {ko:'키',zh:'个子',pos:'名'},
+        {ko:'참',zh:'真，十分',pos:'副'},
+        {ko:'크다',zh:'大',pos:'形'},
+        {ko:'제',zh:'我的',pos:'代'},
+        {ko:'남동생',zh:'弟弟',pos:'名'},
+        {ko:'제일',zh:'第一，最',pos:'副'},
+        {ko:'어느',zh:'哪位',pos:'冠'},
+        {ko:'어머니',zh:'妈妈',pos:'名'},
+        {ko:'아주',zh:'很，非常',pos:'副'},
+        {ko:'젊다',zh:'年轻',pos:'形'},
+        {ko:'옆',zh:'旁边',pos:'名'},
+        {ko:'할머니',zh:'奶奶',pos:'名'},
+        {ko:'올해',zh:'今年',pos:'名'},
+        {ko:'부럽다',zh:'羡慕',pos:'形'},
+        {ko:'날씨',zh:'天气',pos:'名'},
+        {ko:'지난',zh:'济南',pos:'名'},
+        {ko:'시원하다',zh:'凉快，凉爽',pos:'形'},
+        {ko:'더',zh:'更加',pos:'副'},
+        {ko:'월',zh:'月，月份',pos:'名'},
+        {ko:'앞',zh:'前，前面',pos:'名'},
+        {ko:'카페',zh:'咖啡店',pos:'名'},
+        {ko:'냉커피',zh:'冰咖啡',pos:'名'},
+        {ko:'아버지',zh:'爸爸',pos:'名'},
+        {ko:'은행원',zh:'银行职员',pos:'名'},
+        {ko:'친절하다',zh:'亲切，和蔼',pos:'形'},
+        {ko:'어리다',zh:'小，年幼',pos:'形'}
+    ],
+    16: [
+        {ko:'메뉴',zh:'菜单',pos:'名'},
+        {ko:'모르다',zh:'不知道',pos:'他'},
+        {ko:'맵다',zh:'辣',pos:'形'},
+        {ko:'음식',zh:'饮食，饭菜',pos:'名'},
+        {ko:'괜찮다',zh:'不错，还可以',pos:'形'},
+        {ko:'비빔밥',zh:'拌饭',pos:'名'},
+        {ko:'인기',zh:'人气',pos:'名'},
+        {ko:'많다',zh:'多',pos:'形'},
+        {ko:'3인분',zh:'3人份',pos:'名'},
+        {ko:'맛',zh:'味道',pos:'名'},
+        {ko:'좀',zh:'一点儿',pos:'副'},
+        {ko:'아줌마',zh:'大婶',pos:'名'},
+        {ko:'콜라',zh:'可乐',pos:'名'},
+        {ko:'병',zh:'瓶',pos:'名'},
+        {ko:'먹어 보다',zh:'品尝',pos:'他'},
+        {ko:'잡채',zh:'炒杂菜',pos:'名'},
+        {ko:'맛있다',zh:'好吃',pos:'形'},
+        {ko:'김치',zh:'泡菜',pos:'名'},
+        {ko:'김치찌개',zh:'泡菜汤',pos:'名'},
+        {ko:'그러나',zh:'但是，可是',pos:'副'},
+        {ko:'삼겹살',zh:'五花肉',pos:'名'}
+    ]
+};
+
+let currentMode='first', currentLesson=11;
+const modeFirstBtn=document.getElementById('modeFirst');
+const modeSecondBtn=document.getElementById('modeSecond');
+const dayBtns=document.querySelectorAll('.day-btn');
+const lessonLabel=document.getElementById('lessonLabel');
+const statsDisplay=document.getElementById('statsDisplay');
+const cardGrid=document.getElementById('cardGrid');
+
+function renderCards(){
+    const words=lessonData[currentLesson]||[];
+    if(!words.length){cardGrid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:3rem;">📭 本课暂无单词</div>';statsDisplay.textContent='单词 0 个';return;}
+    statsDisplay.textContent=`单词 ${words.length} 个`;
+    let html='';
+    words.forEach((word,idx)=>{
+        let frontText, backText;
+        if(currentMode==='first'){
+            frontText=word.ko;
+            backText=word.zh;
+        }else{
+            frontText=word.zh;
+            backText=word.ko;
+        }
+        const posText=word.pos?`[${word.pos}]`:'&nbsp;';
+        const cardId=`card-${currentLesson}-${idx}`;
+        html+=`
+            <div class="word-card" id="${cardId}" data-front="${frontText}" data-back="${backText}" data-revealed="false">
+                <div class="card-pos">${posText}</div>
+                <div class="card-front">${frontText}</div>
+                <div class="card-back" style="display:none;">${backText}</div>
+            </div>`;
+    });
+    cardGrid.innerHTML=html;
+
+    document.querySelectorAll('.word-card').forEach(card=>{
+        card.addEventListener('click',function(){
+            if(this.dataset.revealed==='true')return;
+            const backDiv=this.querySelector('.card-back');
+            if(backDiv){
+                backDiv.style.display='block';
+                this.dataset.revealed='true';
+                const frontDiv=this.querySelector('.card-front');
+                if(frontDiv)frontDiv.style.opacity='0.7';
+            }
+        });
+    });
+}
+
+function setMode(mode){
+    currentMode=mode;
+    modeFirstBtn.classList.toggle('active',mode==='first');
+    modeSecondBtn.classList.toggle('active',mode==='second');
+    renderCards();
+}
+function setLesson(lesson){
+    currentLesson=lesson;
+    dayBtns.forEach(btn=>btn.classList.toggle('active',parseInt(btn.dataset.lesson)===lesson));
+    renderCards();
+}
+
+modeFirstBtn.addEventListener('click',()=>setMode('first'));
+modeSecondBtn.addEventListener('click',()=>setMode('second'));
+dayBtns.forEach(btn=>btn.addEventListener('click',e=>setLesson(parseInt(e.target.dataset.lesson))));
+setLesson(11);setMode('first');
+</script>
+</body>
+</html>
